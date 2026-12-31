@@ -9,7 +9,7 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align
 @keyframes turn{to{transform:rotate(360deg)}}
 .print-stage{position:relative;z-index:1;width:min(100%,410px);perspective:1200px;isolation:isolate}
 /* Detailed compact thermal printer housing and mechanical paper feed */
-.printer{height:126px;width:90%;margin:0 auto -10px;position:relative;z-index:3;border-radius:20px 20px 13px 13px;background:linear-gradient(150deg,#5b5851 0%,#383630 25%,#24221e 68%,#151411 100%);border:1px solid #777167;box-shadow:inset 0 2px 3px #ffffff38,inset 0 -7px 12px #00000080,0 16px 22px #1b160f42;transform:rotateX(4deg);transform-origin:center bottom;animation:printerRun 2.35s ease-in-out .18s both}
+.printer{height:126px;width:90%;margin:0 auto -10px;position:relative;z-index:4;border-radius:20px 20px 13px 13px;background:linear-gradient(150deg,#5b5851 0%,#383630 25%,#24221e 68%,#151411 100%);border:1px solid #777167;box-shadow:inset 0 2px 3px #ffffff38,inset 0 -7px 12px #00000080,0 16px 22px #1b160f42;transform:rotateX(4deg);transform-origin:center bottom;animation:printerRun 2.35s ease-in-out .18s both}
 .printer:before{content:"";position:absolute;left:5%;right:5%;top:0;height:35px;border-radius:0 0 13px 13px;background:linear-gradient(180deg,#77736a 0%,#4a4740 58%,#302e29 100%);border:1px solid #8b867b;border-top:0;box-shadow:inset 0 -2px 3px #ffffff20,0 3px 5px #00000055}
 .printer:after{content:"";position:absolute;left:7%;right:7%;bottom:4px;height:3px;border-radius:50%;background:#080807;box-shadow:0 1px 0 #ffffff20}
 .printer-name{position:absolute;top:48px;left:0;right:0;text-align:center;color:#eee2c5;font:800 10px/1 Manrope,sans-serif;letter-spacing:2.5px;text-shadow:0 1px 2px #000}
@@ -24,25 +24,23 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align
 @keyframes rollerPulse{0%{transform:translateX(-7px)}100%{transform:translateX(7px)}}
 @keyframes lightPulse{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes printerRun{0%,100%{transform:rotateX(4deg) translateY(0)}12%,24%,36%,48%,60%,72%{transform:rotateX(4deg) translateY(-.7px)}18%,30%,42%,54%,66%,78%{transform:rotateX(4deg) translateY(.7px)}}
-.ticket{position:relative;z-index:1;width:100%;max-width:410px;border-radius:22px;filter:drop-shadow(0 25px 28px #5a43152a) drop-shadow(0 3px 6px #00000018);transform-origin:top center;clip-path:inset(0 0 100% 0 round 22px);animation:ticketFeed 3.55s steps(1,end) .12s both}
-@keyframes ticketFeed{
-0%{clip-path:inset(0 0 100% 0 round 22px);transform:translate3d(0,-13px,0) rotateX(-13deg) scale(.985);filter:drop-shadow(0 5px 3px #00000008);opacity:.5}
-7%{clip-path:inset(0 0 94% 0 round 22px);transform:translate3d(0,-8px,0) rotateX(-10deg) scale(.987);opacity:.8}
-14%{clip-path:inset(0 0 84% 0 round 22px);transform:translate3d(0,-3px,0) rotateX(-7deg) scale(.99)}
-21%{clip-path:inset(0 0 75% 0 round 22px);transform:translate3d(0,-1px,0) rotateX(-5deg) scale(.992)}
-28%{clip-path:inset(0 0 64% 0 round 22px);transform:translate3d(-.8px,1px,0) rotateX(-3deg) scale(.994)}
-35%{clip-path:inset(0 0 54% 0 round 22px);transform:translate3d(.8px,-.5px,0) rotateX(-2deg) scale(.996)}
-42%{clip-path:inset(0 0 43% 0 round 22px);transform:translate3d(-.5px,1px,0) rotateX(-1deg) scale(.998)}
-49%{clip-path:inset(0 0 33% 0 round 22px);transform:translate3d(.6px,0,0) rotateX(0) scale(1)}
-56%{clip-path:inset(0 0 23% 0 round 22px);transform:translate3d(-.5px,1px,0) rotateX(1deg) scale(1)}
-63%{clip-path:inset(0 0 14% 0 round 22px);transform:translate3d(.4px,-.5px,0) rotateX(1deg) scale(1)}
-70%{clip-path:inset(0 0 6% 0 round 22px);transform:translate3d(-.3px,1px,0) rotateX(.5deg) scale(1)}
-77%{clip-path:inset(0 0 0 0 round 22px);transform:translate3d(.3px,-1px,0) rotateX(0) scale(1);opacity:1}
-83%{transform:translate3d(-.5px,1.5px,0) rotateX(0) scale(1)}
-88%{transform:translate3d(.5px,-1px,0) rotateX(0) scale(1)}
-93%{transform:translate3d(-.2px,.4px,0) rotateX(0) scale(1)}
-100%{clip-path:inset(0 0 0 0 round 22px);transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1}
+/* The receipt starts tucked into the printer slot as one complete 3D sheet. */
+.ticket{position:relative;z-index:1;width:100%;max-width:410px;margin-top:-10px;border-radius:22px;transform-origin:50% 0%;transform-style:preserve-3d;backface-visibility:hidden;filter:drop-shadow(0 5px 4px #00000012);animation:ticketEject 3.25s cubic-bezier(.2,.72,.24,1) .18s both}
+@keyframes ticketEject{
+0%{transform:perspective(1000px) translate3d(0,-12px,-18px) rotateX(-82deg) scaleY(.035);filter:drop-shadow(0 1px 1px #00000008);opacity:.08}
+10%{transform:perspective(1000px) translate3d(0,-10px,-12px) rotateX(-76deg) scaleY(.08);filter:drop-shadow(0 2px 2px #00000010);opacity:.35}
+23%{transform:perspective(1000px) translate3d(0,-7px,-5px) rotateX(-57deg) scaleY(.24);filter:drop-shadow(0 5px 4px #00000014);opacity:.8}
+39%{transform:perspective(1000px) translate3d(0,-4px,0) rotateX(-34deg) scaleY(.52);filter:drop-shadow(0 9px 7px #00000018);opacity:1}
+54%{transform:perspective(1000px) translate3d(0,-1px,3px) rotateX(-16deg) scaleY(.79);filter:drop-shadow(0 13px 12px #00000020)}
+67%{transform:perspective(1000px) translate3d(0,2px,5px) rotateX(5deg) scaleY(1.035);filter:drop-shadow(0 22px 24px #5a43152a)}
+74%{transform:perspective(1000px) translate3d(-.8px,1px,4px) rotateX(-2deg) scaleY(.995)}
+79%{transform:perspective(1000px) translate3d(.7px,-.7px,3px) rotateX(1.5deg) scaleY(1.008)}
+84%{transform:perspective(1000px) translate3d(-.45px,.5px,2px) rotateX(-.8deg) scaleY(.998)}
+89%{transform:perspective(1000px) translate3d(.25px,-.25px,1px) rotateX(.35deg) scaleY(1.002)}
+94%{transform:perspective(1000px) translate3d(-.12px,.12px,0) rotateX(-.15deg) scaleY(1)}
+100%{transform:perspective(1000px) translate3d(0,0,0) rotateX(0) scaleY(1);filter:drop-shadow(0 25px 28px #5a43152a) drop-shadow(0 3px 6px #00000018);opacity:1}
 }
+.ticket:before{content:"";position:absolute;z-index:4;left:8px;right:8px;top:0;height:9px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#d9d5ca,#fffefa 70%);box-shadow:0 -2px 4px #00000010;pointer-events:none}
 .ticket:after{content:"";position:absolute;z-index:5;pointer-events:none;left:0;right:0;top:-18%;height:16%;opacity:0;background:linear-gradient(180deg,transparent,#ffffff70 45%,#d7b45a45 54%,transparent);animation:printScan 1.55s ease-out .55s both}
 @keyframes printScan{0%{transform:translateY(0);opacity:0}15%{opacity:.55}85%{opacity:.35}100%{transform:translateY(760%);opacity:0}}
 .head{background:linear-gradient(145deg,#171613,#090908);border-radius:22px 22px 0 0;padding:24px 20px 18px;text-align:center;border-bottom:3px solid #c9a23f;box-shadow:inset 0 1px 0 #ffffff12}
@@ -62,7 +60,7 @@ li:before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;
 .note{margin-top:18px;padding:0 8px;font-size:11px;color:#8c8371;text-align:center;position:relative;z-index:1;line-height:1.5}
 .invalid{padding:8px 0 30px;font-size:14px;color:#575044;line-height:1.55}
 @media(max-width:360px){body{padding-left:17px;padding-right:17px}.head{padding:21px 14px 16px}.body{padding-left:19px;padding-right:19px}.foot{padding-left:19px;padding-right:19px}.amount{font-size:56px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}.ticket{clip-path:none;transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}.ticket{clip-path:none;transform:none;opacity:1;filter:drop-shadow(0 25px 28px #5a43152a)}}
 </style></head><body><svg class="wheel one" viewBox="0 0 400 400" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="194" stroke-width="10"/><circle cx="200" cy="200" r="194" stroke-width="16" stroke-dasharray="3 14"/><circle cx="200" cy="200" r="170" stroke-width="2"/><circle cx="200" cy="200" r="42" stroke-width="7"/><circle cx="200" cy="200" r="14" stroke-width="3"/><g stroke-width="1.2"><line x1="200" y1="200" x2="368.0" y2="200.0"/><line x1="200" y1="200" x2="362.3" y2="243.5"/><line x1="200" y1="200" x2="345.5" y2="284.0"/><line x1="200" y1="200" x2="318.8" y2="318.8"/><line x1="200" y1="200" x2="284.0" y2="345.5"/><line x1="200" y1="200" x2="243.5" y2="362.3"/><line x1="200" y1="200" x2="200.0" y2="368.0"/><line x1="200" y1="200" x2="156.5" y2="362.3"/><line x1="200" y1="200" x2="116.0" y2="345.5"/><line x1="200" y1="200" x2="81.2" y2="318.8"/><line x1="200" y1="200" x2="54.5" y2="284.0"/><line x1="200" y1="200" x2="37.7" y2="243.5"/><line x1="200" y1="200" x2="32.0" y2="200.0"/><line x1="200" y1="200" x2="37.7" y2="156.5"/><line x1="200" y1="200" x2="54.5" y2="116.0"/><line x1="200" y1="200" x2="81.2" y2="81.2"/><line x1="200" y1="200" x2="116.0" y2="54.5"/><line x1="200" y1="200" x2="156.5" y2="37.7"/><line x1="200" y1="200" x2="200.0" y2="32.0"/><line x1="200" y1="200" x2="243.5" y2="37.7"/><line x1="200" y1="200" x2="284.0" y2="54.5"/><line x1="200" y1="200" x2="318.8" y2="81.2"/><line x1="200" y1="200" x2="345.5" y2="116.0"/><line x1="200" y1="200" x2="362.3" y2="156.5"/></g></svg><svg class="wheel two" viewBox="0 0 400 400" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="194" stroke-width="10"/><circle cx="200" cy="200" r="194" stroke-width="16" stroke-dasharray="3 14"/><circle cx="200" cy="200" r="170" stroke-width="2"/><circle cx="200" cy="200" r="42" stroke-width="7"/><circle cx="200" cy="200" r="14" stroke-width="3"/><g stroke-width="1.2"><line x1="200" y1="200" x2="368.0" y2="200.0"/><line x1="200" y1="200" x2="362.3" y2="243.5"/><line x1="200" y1="200" x2="345.5" y2="284.0"/><line x1="200" y1="200" x2="318.8" y2="318.8"/><line x1="200" y1="200" x2="284.0" y2="345.5"/><line x1="200" y1="200" x2="243.5" y2="362.3"/><line x1="200" y1="200" x2="200.0" y2="368.0"/><line x1="200" y1="200" x2="156.5" y2="362.3"/><line x1="200" y1="200" x2="116.0" y2="345.5"/><line x1="200" y1="200" x2="81.2" y2="318.8"/><line x1="200" y1="200" x2="54.5" y2="284.0"/><line x1="200" y1="200" x2="37.7" y2="243.5"/><line x1="200" y1="200" x2="32.0" y2="200.0"/><line x1="200" y1="200" x2="37.7" y2="156.5"/><line x1="200" y1="200" x2="54.5" y2="116.0"/><line x1="200" y1="200" x2="81.2" y2="81.2"/><line x1="200" y1="200" x2="116.0" y2="54.5"/><line x1="200" y1="200" x2="156.5" y2="37.7"/><line x1="200" y1="200" x2="200.0" y2="32.0"/><line x1="200" y1="200" x2="243.5" y2="37.7"/><line x1="200" y1="200" x2="284.0" y2="54.5"/><line x1="200" y1="200" x2="318.8" y2="81.2"/><line x1="200" y1="200" x2="345.5" y2="116.0"/><line x1="200" y1="200" x2="362.3" y2="156.5"/></g></svg>
 <div class="print-stage" aria-label="Varad Motors receipt printing animation">
 <div class="printer" aria-hidden="true"><span class="printer-name">VARAD MOTORS</span><span class="printer-sub">THERMAL RECEIPT PRINTER</span><span class="printer-display"></span><span class="printer-button"></span><span class="printer-light"></span><div class="printer-slot"></div></div>
