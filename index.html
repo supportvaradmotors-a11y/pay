@@ -39,7 +39,6 @@ if(a>0 && isFinite(a)){
   var u='upi://pay?pa='+ID+'&pn=Varad%20Shivale&am='+a.toFixed(2)+'&cu=INR&tn='+n;
   document.getElementById('box').innerHTML='<div class="body"><p class="label">AMOUNT DUE</p><p class="amount"><sup>&#8377;</sup>'+money+'</p><span class="inv">Invoice '+n+'</span></div><div class="cut"></div>'+
   '<div class="foot"><a class="pay" href="'+u+'">Pay with any UPI app<i>&#8594;</i></a>'+
-  '<div class="id"><span><small>Button not working? Pay this UPI ID</small><b>'+ID+'</b></span><button type="button" id="copy">Copy</button></div>'+
   '<ol><li>Check that the payee name is Varad Shivale.</li><li>Check that the amount matches your invoice.</li><li>Never share your UPI PIN or OTP with anyone.</li></ol></div>';
   document.getElementById('copy').onclick=function(){var b=this; navigator.clipboard.writeText(ID).then(function(){b.textContent='Copied'},function(){b.textContent='Hold ID to copy'})};
 }
