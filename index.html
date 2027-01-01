@@ -32,14 +32,64 @@ li:before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;
 <main class="ticket"><header class="head"><img alt="Varad Motors" src="data:image/png;base64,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"><p>ROYAL ENFIELD SPECIALISTS</p></header>
 <div id="box"><div class="body"><p class="invalid">This payment link is not valid. Please open it again from your invoice.</p></div><div class="foot"></div></div></main>
 <p class="note">Questions about this invoice? Call +91 93223 28687</p>
+
 <script>
-var p=new URLSearchParams(location.search), a=Number(p.get('a')), n=String(p.get('n')||'').replace(/[^\w-]/g,''), ID='shivalevarad@pingpay';
-if(a>0 && isFinite(a)){
-  var money=a.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-  var u='upi://pay?pa='+ID+'&pn=Varad%20Shivale&am='+a.toFixed(2)+'&cu=INR&tn='+n;
-  document.getElementById('box').innerHTML='<div class="body"><p class="label">AMOUNT DUE</p><p class="amount"><sup>&#8377;</sup>'+money+'</p><span class="inv">Invoice '+n+'</span></div><div class="cut"></div>'+
-  '<div class="foot"><a class="pay" href="'+u+'">Pay with any UPI app<i>&#8594;</i></a>'+
-  '<ol><li>Check that the payee name is Varad Shivale.</li><li>Check that the amount matches your invoice.</li><li>Never share your UPI PIN or OTP with anyone.</li></ol></div>';
-  document.getElementById('copy').onclick=function(){var b=this; navigator.clipboard.writeText(ID).then(function(){b.textContent='Copied'},function(){b.textContent='Hold ID to copy'})};
+var p = new URLSearchParams(location.search);
+var a = Number(p.get('a'));
+var n = String(p.get('n') || '').replace(/[^\w-]/g, '');
+
+var ID = '9766166107@okbizaxis';
+var PAYEE = 'Varad Motors';
+
+if (a > 0 && isFinite(a) && n) {
+
+    var money = a.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    var upiParams = new URLSearchParams({
+        pa: ID,
+        pn: PAYEE,
+        am: a.toFixed(2),
+        cu: 'INR',
+        tn: 'Invoice ' + n
+    });
+
+    var u = 'upi://pay?' + upiParams.toString();
+
+    document.getElementById('box').innerHTML =
+        '<div class="body">' +
+            '<p class="label">AMOUNT DUE</p>' +
+            '<p class="amount"><sup>&#8377;</sup>' + money + '</p>' +
+            '<span class="inv">Invoice ' + n + '</span>' +
+        '</div>' +
+
+        '<div class="cut"></div>' +
+
+        '<div class="foot">' +
+            '<a class="pay" href="' + u + '">' +
+                'Pay with any UPI app' +
+                '<i>&#8594;</i>' +
+            '</a>' +
+
+            '<ol>' +
+                '<li>Check that the payee name is Varad Motors.</li>' +
+                '<li>Check that the amount matches your invoice.</li>' +
+                '<li>Never share your UPI PIN or OTP with anyone.</li>' +
+            '</ol>' +
+        '</div>';
+
+} else {
+
+    document.getElementById('box').innerHTML =
+        '<div class="body">' +
+            '<p class="invalid">' +
+                'This payment link is not valid. Please open it again from your invoice.' +
+            '</p>' +
+        '</div>' +
+        '<div class="foot"></div>';
+
 }
-</script></body></html>
+</script>
+</body></html>
