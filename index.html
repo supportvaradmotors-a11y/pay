@@ -1,95 +1,323 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f4efe4"><title>Pay Varad Motors</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4efe4">
+<title>Pay Varad Motors</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;overflow-x:hidden;font-family:Manrope,system-ui,sans-serif;color:#17140f;
-background:radial-gradient(120% 70% at 50% -10%,#fffdf7,transparent 70%),radial-gradient(#b99b4a40 1px,transparent 1.4px) 0 0/18px 18px,linear-gradient(165deg,#f7f2e7,#ece4d3)}
-.wheel{position:fixed;width:520px;height:520px;pointer-events:none;color:#8a6d1f;opacity:.11;animation:turn 90s linear infinite}
-.one{top:-230px;right:-250px}.two{bottom:-260px;left:-260px;color:#b3140b;opacity:.07;animation-direction:reverse}
-@keyframes turn{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.ticket{position:relative;width:100%;max-width:390px;border-radius:22px;filter:drop-shadow(0 26px 30px #5a43152e) drop-shadow(0 3px 6px #0000001a);animation:rise .6s ease-out}
-.head{background:#100f0d;border-radius:22px 22px 0 0;padding:24px 20px 18px;text-align:center;border-bottom:3px solid #c9a23f}
-.head img{width:238px;max-width:82%;display:block;margin:0 auto 7px}.head p{color:#a79f8e;font-size:9.5px;letter-spacing:3.6px}
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:28px 18px;
+  overflow-x:hidden;
+  font-family:Manrope,system-ui,sans-serif;
+  color:#17140f;
+  background:
+    radial-gradient(120% 70% at 50% -10%,#fffdf7,transparent 70%),
+    radial-gradient(#b99b4a40 1px,transparent 1.4px) 0 0/18px 18px,
+    linear-gradient(165deg,#f7f2e7,#ece4d3)
+}
+.wheel{
+  position:fixed;
+  width:520px;
+  height:520px;
+  pointer-events:none;
+  color:#8a6d1f;
+  opacity:.11;
+  animation:turn 90s linear infinite
+}
+.one{top:-230px;right:-250px}
+.two{
+  bottom:-260px;
+  left:-260px;
+  color:#b3140b;
+  opacity:.07;
+  animation-direction:reverse
+}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.ticket{
+  position:relative;
+  width:100%;
+  max-width:390px;
+  border-radius:22px;
+  filter:drop-shadow(0 26px 30px #5a43152e) drop-shadow(0 3px 6px #0000001a);
+  animation:rise .6s ease-out
+}
+.head{
+  background:#100f0d;
+  border-radius:22px 22px 0 0;
+  padding:24px 20px 18px;
+  text-align:center;
+  border-bottom:3px solid #c9a23f
+}
+.head img{
+  width:238px;
+  max-width:82%;
+  display:block;
+  margin:0 auto 7px
+}
+.head p{color:#a79f8e;font-size:9.5px;letter-spacing:3.6px}
 .body{background:#fffefa;padding:24px 24px 6px;text-align:center}
 .label{font-size:11px;letter-spacing:2.4px;color:#8c8371;font-weight:700}
-.amount{font:700 62px/1.05 "Barlow Condensed",sans-serif;margin:6px 0 10px;word-break:break-all}.amount sup{font-size:30px;vertical-align:18px;margin-right:4px;color:#a9821f}
-.inv{display:inline-block;font-size:12px;font-weight:700;border:1px solid #ddd2b4;border-radius:6px;padding:5px 12px;background:#faf6ea}
-.cut{position:relative;height:30px;background:radial-gradient(circle at 0 50%,transparent 14px,#fffefa 14.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 14px,#fffefa 14.5px) right/51% 100% no-repeat}
-.cut:after{content:"";position:absolute;left:24px;right:24px;top:50%;border-top:2px dashed #d8cfb8}
+.amount{
+  font:700 62px/1.05 "Barlow Condensed",sans-serif;
+  margin:6px 0 10px;
+  word-break:break-all
+}
+.amount sup{font-size:30px;vertical-align:18px;margin-right:4px;color:#a9821f}
+.inv{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid #ddd2b4;
+  border-radius:6px;
+  padding:5px 12px;
+  background:#faf6ea
+}
+.cut{
+  position:relative;
+  height:30px;
+  background:
+    radial-gradient(circle at 0 50%,transparent 14px,#fffefa 14.5px) left/51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%,transparent 14px,#fffefa 14.5px) right/51% 100% no-repeat
+}
+.cut:after{
+  content:"";
+  position:absolute;
+  left:24px;
+  right:24px;
+  top:50%;
+  border-top:2px dashed #d8cfb8
+}
 .foot{background:#fffefa;border-radius:0 0 22px 22px;padding:6px 24px 24px}
-.pay{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:#fff;font-weight:800;font-size:17px;padding:8px 8px 8px 24px;border-radius:14px;background:linear-gradient(180deg,#ee2a1e,#c8150c);box-shadow:0 5px 0 #8e0d07,0 14px 22px #c8150c45;transition:transform .1s,box-shadow .1s}
-.pay i{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#fff;color:#c8150c;font-style:normal;font-size:22px}
+.pay{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  font-size:17px;
+  padding:8px 8px 8px 24px;
+  border-radius:14px;
+  background:linear-gradient(180deg,#ee2a1e,#c8150c);
+  box-shadow:0 5px 0 #8e0d07,0 14px 22px #c8150c45;
+  transition:transform .1s,box-shadow .1s
+}
+.pay i{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  background:#fff;
+  color:#c8150c;
+  font-style:normal;
+  font-size:22px
+}
 .pay:active{transform:translateY(4px);box-shadow:0 1px 0 #8e0d07}
-.id{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding:11px 12px 11px 14px;border:1px dashed #cbbd93;border-radius:12px;background:#fbf8ef}
-.id small{display:block;font-size:10px;color:#8c8371}.id b{font-size:13px;word-break:break-all}
-.id button{border:0;border-radius:8px;background:#17140f;color:#f0d684;font:800 12px Manrope,sans-serif;padding:9px 14px}
-ol{list-style:none;margin-top:18px;counter-reset:s}li{counter-increment:s;display:flex;gap:11px;font-size:12.5px;line-height:1.5;color:#575044;padding:9px 0;border-top:1px solid #eee7d5}
-li:before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #c9a23f;color:#8a6d1f;font-size:10px;font-weight:800;display:grid;place-items:center}
+.pay:focus-visible{outline:3px solid #c9a23f;outline-offset:4px}
+ol{list-style:none;margin-top:18px;counter-reset:s}
+li{
+  counter-increment:s;
+  display:flex;
+  gap:11px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:#575044;
+  padding:9px 0;
+  border-top:1px solid #eee7d5
+}
+li:before{
+  content:counter(s);
+  flex:none;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:1.5px solid #c9a23f;
+  color:#8a6d1f;
+  font-size:10px;
+  font-weight:800;
+  display:grid;
+  place-items:center
+}
 .note{margin-top:20px;font-size:11px;color:#8c8371;text-align:center;position:relative}
 .invalid{padding:8px 0 30px;font-size:14px;color:#575044}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body><svg class="wheel one" viewBox="0 0 400 400" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="194" stroke-width="10"/><circle cx="200" cy="200" r="194" stroke-width="16" stroke-dasharray="3 14"/><circle cx="200" cy="200" r="170" stroke-width="2"/><circle cx="200" cy="200" r="42" stroke-width="7"/><circle cx="200" cy="200" r="14" stroke-width="3"/><g stroke-width="1.2"><line x1="200" y1="200" x2="368.0" y2="200.0"/><line x1="200" y1="200" x2="362.3" y2="243.5"/><line x1="200" y1="200" x2="345.5" y2="284.0"/><line x1="200" y1="200" x2="318.8" y2="318.8"/><line x1="200" y1="200" x2="284.0" y2="345.5"/><line x1="200" y1="200" x2="243.5" y2="362.3"/><line x1="200" y1="200" x2="200.0" y2="368.0"/><line x1="200" y1="200" x2="156.5" y2="362.3"/><line x1="200" y1="200" x2="116.0" y2="345.5"/><line x1="200" y1="200" x2="81.2" y2="318.8"/><line x1="200" y1="200" x2="54.5" y2="284.0"/><line x1="200" y1="200" x2="37.7" y2="243.5"/><line x1="200" y1="200" x2="32.0" y2="200.0"/><line x1="200" y1="200" x2="37.7" y2="156.5"/><line x1="200" y1="200" x2="54.5" y2="116.0"/><line x1="200" y1="200" x2="81.2" y2="81.2"/><line x1="200" y1="200" x2="116.0" y2="54.5"/><line x1="200" y1="200" x2="156.5" y2="37.7"/><line x1="200" y1="200" x2="200.0" y2="32.0"/><line x1="200" y1="200" x2="243.5" y2="37.7"/><line x1="200" y1="200" x2="284.0" y2="54.5"/><line x1="200" y1="200" x2="318.8" y2="81.2"/><line x1="200" y1="200" x2="345.5" y2="116.0"/><line x1="200" y1="200" x2="362.3" y2="156.5"/></g></svg><svg class="wheel two" viewBox="0 0 400 400" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="194" stroke-width="10"/><circle cx="200" cy="200" r="194" stroke-width="16" stroke-dasharray="3 14"/><circle cx="200" cy="200" r="170" stroke-width="2"/><circle cx="200" cy="200" r="42" stroke-width="7"/><circle cx="200" cy="200" r="14" stroke-width="3"/><g stroke-width="1.2"><line x1="200" y1="200" x2="368.0" y2="200.0"/><line x1="200" y1="200" x2="362.3" y2="243.5"/><line x1="200" y1="200" x2="345.5" y2="284.0"/><line x1="200" y1="200" x2="318.8" y2="318.8"/><line x1="200" y1="200" x2="284.0" y2="345.5"/><line x1="200" y1="200" x2="243.5" y2="362.3"/><line x1="200" y1="200" x2="200.0" y2="368.0"/><line x1="200" y1="200" x2="156.5" y2="362.3"/><line x1="200" y1="200" x2="116.0" y2="345.5"/><line x1="200" y1="200" x2="81.2" y2="318.8"/><line x1="200" y1="200" x2="54.5" y2="284.0"/><line x1="200" y1="200" x2="37.7" y2="243.5"/><line x1="200" y1="200" x2="32.0" y2="200.0"/><line x1="200" y1="200" x2="37.7" y2="156.5"/><line x1="200" y1="200" x2="54.5" y2="116.0"/><line x1="200" y1="200" x2="81.2" y2="81.2"/><line x1="200" y1="200" x2="116.0" y2="54.5"/><line x1="200" y1="200" x2="156.5" y2="37.7"/><line x1="200" y1="200" x2="200.0" y2="32.0"/><line x1="200" y1="200" x2="243.5" y2="37.7"/><line x1="200" y1="200" x2="284.0" y2="54.5"/><line x1="200" y1="200" x2="318.8" y2="81.2"/><line x1="200" y1="200" x2="345.5" y2="116.0"/><line x1="200" y1="200" x2="362.3" y2="156.5"/></g></svg>
-<main class="ticket"><header class="head"><img alt="Varad Motors" src="data:image/png;base64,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"><p>ROYAL ENFIELD SPECIALISTS</p></header>
-<div id="box"><div class="body"><p class="invalid">This payment link is not valid. Please open it again from your invoice.</p></div><div class="foot"></div></div></main>
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Decorative wheel artwork -->
+<svg class="wheel one" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+  <circle cx="200" cy="200" r="194" stroke-width="10"/>
+  <circle cx="200" cy="200" r="194" stroke-width="16" stroke-dasharray="3 14"/>
+  <circle cx="200" cy="200" r="170" stroke-width="2"/>
+  <circle cx="200" cy="200" r="42" stroke-width="7"/>
+  <circle cx="200" cy="200" r="14" stroke-width="3"/>
+  <g stroke-width="1.2">
+    <line x1="200" y1="200" x2="368" y2="200"/>
+    <line x1="200" y1="200" x2="362.3" y2="243.5"/>
+    <line x1="200" y1="200" x2="345.5" y2="284"/>
+    <line x1="200" y1="200" x2="318.8" y2="318.8"/>
+    <line x1="200" y1="200" x2="284" y2="345.5"/>
+    <line x1="200" y1="200" x2="243.5" y2="362.3"/>
+    <line x1="200" y1="200" x2="200" y2="368"/>
+    <line x1="200" y1="200" x2="156.5" y2="362.3"/>
+    <line x1="200" y1="200" x2="116" y2="345.5"/>
+    <line x1="200" y1="200" x2="81.2" y2="318.8"/>
+    <line x1="200" y1="200" x2="54.5" y2="284"/>
+    <line x1="200" y1="200" x2="37.7" y2="243.5"/>
+    <line x1="200" y1="200" x2="32" y2="200"/>
+    <line x1="200" y1="200" x2="37.7" y2="156.5"/>
+    <line x1="200" y1="200" x2="54.5" y2="116"/>
+    <line x1="200" y1="200" x2="81.2" y2="81.2"/>
+    <line x1="200" y1="200" x2="116" y2="54.5"/>
+    <line x1="200" y1="200" x2="156.5" y2="37.7"/>
+    <line x1="200" y1="200" x2="200" y2="32"/>
+    <line x1="200" y1="200" x2="243.5" y2="37.7"/>
+    <line x1="200" y1="200" x2="284" y2="54.5"/>
+    <line x1="200" y1="200" x2="318.8" y2="81.2"/>
+    <line x1="200" y1="200" x2="345.5" y2="116"/>
+    <line x1="200" y1="200" x2="362.3" y2="156.5"/>
+  </g>
+</svg>
+
+<svg class="wheel two" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+  <circle cx="200" cy="200" r="194" stroke-width="10"/>
+  <circle cx="200" cy="200" r="194" stroke-width="16" stroke-dasharray="3 14"/>
+  <circle cx="200" cy="200" r="170" stroke-width="2"/>
+  <circle cx="200" cy="200" r="42" stroke-width="7"/>
+  <circle cx="200" cy="200" r="14" stroke-width="3"/>
+  <g stroke-width="1.2">
+    <line x1="200" y1="200" x2="368" y2="200"/>
+    <line x1="200" y1="200" x2="362.3" y2="243.5"/>
+    <line x1="200" y1="200" x2="345.5" y2="284"/>
+    <line x1="200" y1="200" x2="318.8" y2="318.8"/>
+    <line x1="200" y1="200" x2="284" y2="345.5"/>
+    <line x1="200" y1="200" x2="243.5" y2="362.3"/>
+    <line x1="200" y1="200" x2="200" y2="368"/>
+    <line x1="200" y1="200" x2="156.5" y2="362.3"/>
+    <line x1="200" y1="200" x2="116" y2="345.5"/>
+    <line x1="200" y1="200" x2="81.2" y2="318.8"/>
+    <line x1="200" y1="200" x2="54.5" y2="284"/>
+    <line x1="200" y1="200" x2="37.7" y2="243.5"/>
+    <line x1="200" y1="200" x2="32" y2="200"/>
+    <line x1="200" y1="200" x2="37.7" y2="156.5"/>
+    <line x1="200" y1="200" x2="54.5" y2="116"/>
+    <line x1="200" y1="200" x2="81.2" y2="81.2"/>
+    <line x1="200" y1="200" x2="116" y2="54.5"/>
+    <line x1="200" y1="200" x2="156.5" y2="37.7"/>
+    <line x1="200" y1="200" x2="200" y2="32"/>
+    <line x1="200" y1="200" x2="243.5" y2="37.7"/>
+    <line x1="200" y1="200" x2="284" y2="54.5"/>
+    <line x1="200" y1="200" x2="318.8" y2="81.2"/>
+    <line x1="200" y1="200" x2="345.5" y2="116"/>
+    <line x1="200" y1="200" x2="362.3" y2="156.5"/>
+  </g>
+</svg>
+
+<main class="ticket">
+  <header class="head">
+    <!-- Save your existing logo image as varad-motors-logo.png beside this HTML file. -->
+    <img alt="Varad Motors" src="varad-motors-logo.png">
+    <p>ROYAL ENFIELD SPECIALISTS</p>
+  </header>
+
+  <div id="box">
+    <div class="body">
+      <p class="invalid">This payment link is not valid. Please open it again from your invoice.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</main>
+
 <p class="note">Questions about this invoice? Call +91 93223 28687</p>
 
 <script>
-var p = new URLSearchParams(location.search);
-var a = Number(p.get('a'));
-var n = String(p.get('n') || '').replace(/[^\w-]/g, '');
+(function () {
+  'use strict';
 
-var ID = '9766166107@okbizaxis';
-var PAYEE = 'Varad Motors';
+  // Varad Motors UPI payment details
+  var UPI_ID = '9766166107@okbizaxis';
+  var PAYEE_NAME = 'Varad Motors';
 
-if (a > 0 && isFinite(a) && n) {
+  var params = new URLSearchParams(window.location.search);
+  var amount = Number(params.get('a'));
+  var invoiceNumber = String(params.get('n') || '').replace(/[^\w-]/g, '');
 
-    var money = a.toLocaleString('en-IN', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+  var box = document.getElementById('box');
 
-    var upiParams = new URLSearchParams({
-        pa: ID,
-        pn: PAYEE,
-        am: a.toFixed(2),
-        cu: 'INR',
-        tn: 'Invoice ' + n
-    });
+  function showInvalidLink() {
+    box.innerHTML =
+      '<div class="body">' +
+        '<p class="invalid">' +
+          'This payment link is not valid. Please open it again from your invoice.' +
+        '</p>' +
+      '</div>' +
+      '<div class="foot"></div>';
+  }
 
-    var u = 'upi://pay?' + upiParams.toString();
+  // Validate the invoice amount and invoice number before creating a payment link.
+  if (!Number.isFinite(amount) || amount <= 0 || !invoiceNumber) {
+    showInvalidLink();
+    return;
+  }
 
-    document.getElementById('box').innerHTML =
-        '<div class="body">' +
-            '<p class="label">AMOUNT DUE</p>' +
-            '<p class="amount"><sup>&#8377;</sup>' + money + '</p>' +
-            '<span class="inv">Invoice ' + n + '</span>' +
-        '</div>' +
+  var formattedAmount = amount.toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 
-        '<div class="cut"></div>' +
+  // Build the UPI payment URI safely.
+  var upiParams = new URLSearchParams({
+    pa: UPI_ID,
+    pn: PAYEE_NAME,
+    am: amount.toFixed(2),
+    cu: 'INR',
+    tn: 'Invoice ' + invoiceNumber
+  });
 
-        '<div class="foot">' +
-            '<a class="pay" href="' + u + '">' +
-                'Pay with any UPI app' +
-                '<i>&#8594;</i>' +
-            '</a>' +
+  var paymentUrl = 'upi://pay?' + upiParams.toString();
 
-            '<ol>' +
-                '<li>Check that the payee name is Varad Motors.</li>' +
-                '<li>Check that the amount matches your invoice.</li>' +
-                '<li>Never share your UPI PIN or OTP with anyone.</li>' +
-            '</ol>' +
-        '</div>';
+  box.innerHTML =
+    '<div class="body">' +
+      '<p class="label">AMOUNT DUE</p>' +
+      '<p class="amount"><sup>&#8377;</sup>' + formattedAmount + '</p>' +
+      '<span class="inv">Invoice ' + invoiceNumber + '</span>' +
+    '</div>' +
 
-} else {
+    '<div class="cut"></div>' +
 
-    document.getElementById('box').innerHTML =
-        '<div class="body">' +
-            '<p class="invalid">' +
-                'This payment link is not valid. Please open it again from your invoice.' +
-            '</p>' +
-        '</div>' +
-        '<div class="foot"></div>';
+    '<div class="foot">' +
+      '<a class="pay" href="' + paymentUrl + '" aria-label="Pay ' +
+        formattedAmount + ' rupees to Varad Motors using a UPI app">' +
+        'Pay with any UPI app' +
+        '<i aria-hidden="true">&#8594;</i>' +
+      '</a>' +
 
-}
+      '<ol>' +
+        '<li>Check that the payee name is Varad Motors.</li>' +
+        '<li>Check that the amount matches your invoice.</li>' +
+        '<li>Never share your UPI PIN or OTP with anyone.</li>' +
+      '</ol>' +
+    '</div>';
+
+})();
 </script>
-</body></html>
+
+</body>
+</html>
